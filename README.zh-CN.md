@@ -14,6 +14,7 @@
 |---|---|---|---|
 | [`investing.py`](investing.py) | 英为财情（investing.com）经济日历 | 美/中/日/欧等 16 国经济指标：时间 · 货币 · 重要性星级 · 今值/预测值/前值 · vs 预期徽标。按国家分图层展示 | ✅ Cloudflare cookie（见下文） |
 | [`jisilu.py`](jisilu.py) | 集思录投资日历 | 新股 / 可转债 / 分红 / REITs / 股指期货期权等 15 类事件，按类型分图层展示 | ❌ 无需 |
+| [`holidays.zip`](holidays.zip) | 全球交易所休市日历 | 19 个海外市场 + 中国内地休市/调休上班日，共 21 个图层（v3.1+ 插件包） | ❌ 无需 |
 
 ## ⚙️ 安装
 
@@ -61,6 +62,13 @@
    ```
 
 4. 回应用点「立即更新」—— cookie 过期（约半天~1 天）后只需重新导出一次
+
+## 🧩 插件包（v3.1+）
+
+带数据文件的插件（如 `holidays`）以插件包形式发布：仓库根的 `holidays/` 是源码目录
+（`plugin.json` + 入口 `.py` + 数据文件），`tools/gen_registry.py` 会把它打成确定性的
+`holidays.zip`，registry 条目里 `format` 为 `bundle`。v3.1 之前的客户端只认单个 `.py`，
+会自动忽略包格式条目（不会装坏）。
 
 ## 📋 插件注册表
 

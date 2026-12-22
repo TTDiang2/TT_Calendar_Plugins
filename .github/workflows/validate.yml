@@ -1,0 +1,38 @@
+name: Validate plugins
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: TT_Calendar_Plugins
+
+      # 插件测试与 registry 生成需要 tt_calendar 包；放在同级目录即可被 _load_tt_calendar 找到
+      - uses: actions/checkout@v4
+        with:
+          repository: TTDiang2/TT_Calendar
+          path: TT_Calendar
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r TT_Calendar/requirements.txt pytest
+
+      - name: Check registry.json & bundle zips are up to date
+        working-directory: TT_Calendar_Plugins
+        run: python tools/gen_registry.py --check
+
+      - name: Run plugin tests
+        working-directory: TT_Calendar_Plugins
+        run: python -m pytest tests/test_registry.py tests/test_jisilu_source.py -q

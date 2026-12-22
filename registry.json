@@ -3,12 +3,158 @@
   "protocol_version": 2,
   "plugins": [
     {
+      "source_id": "holidays",
+      "display_name": "全球交易所休市日历",
+      "file": "holidays.zip",
+      "url": "https://raw.githubusercontent.com/TTDiang2/TT_Calendar_Plugins/main/holidays.zip",
+      "sha256": "bd3293ae9e0e9047fcee80ae671048bb30b474879a832ebc84d11d5aded3e566",
+      "size": 38966,
+      "protocol_version": 2,
+      "group": "休市日历",
+      "needs_internet": true,
+      "needs_credentials": false,
+      "refresh_past_days": 30,
+      "refresh_future_days": 400,
+      "has_field_specs": true,
+      "layers": [
+        {
+          "layer_id": "holidays_ar",
+          "display_name": "休市日历·阿根廷",
+          "kind": "dot",
+          "enabled_by_default": false
+        },
+        {
+          "layer_id": "holidays_au",
+          "display_name": "休市日历·澳大利亚",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_br",
+          "display_name": "休市日历·巴西",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_ca",
+          "display_name": "休市日历·加拿大",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_ch",
+          "display_name": "休市日历·瑞士",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_cl",
+          "display_name": "休市日历·智利",
+          "kind": "dot",
+          "enabled_by_default": false
+        },
+        {
+          "layer_id": "holidays_cn",
+          "display_name": "休市日历·中国内地",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_cn_work",
+          "display_name": "调休上班日·中国内地",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_de",
+          "display_name": "休市日历·德国",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_fr",
+          "display_name": "休市日历·法国",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_hk",
+          "display_name": "休市日历·香港",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_in",
+          "display_name": "休市日历·印度",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_jp",
+          "display_name": "休市日历·日本",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_kr",
+          "display_name": "休市日历·韩国",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_mx",
+          "display_name": "休市日历·墨西哥",
+          "kind": "dot",
+          "enabled_by_default": false
+        },
+        {
+          "layer_id": "holidays_sa",
+          "display_name": "休市日历·沙特",
+          "kind": "dot",
+          "enabled_by_default": false
+        },
+        {
+          "layer_id": "holidays_sg",
+          "display_name": "休市日历·新加坡",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_tr",
+          "display_name": "休市日历·土耳其",
+          "kind": "dot",
+          "enabled_by_default": false
+        },
+        {
+          "layer_id": "holidays_tw",
+          "display_name": "休市日历·台湾",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_uk",
+          "display_name": "休市日历·英国",
+          "kind": "dot",
+          "enabled_by_default": true
+        },
+        {
+          "layer_id": "holidays_us",
+          "display_name": "休市日历·美国",
+          "kind": "dot",
+          "enabled_by_default": true
+        }
+      ],
+      "format": "bundle",
+      "version": "1.0.0",
+      "description": "全球主要交易所休市日历（含中国内地调休上班日）"
+    },
+    {
       "source_id": "investing",
       "display_name": "英为财情-投资日历",
       "file": "investing.py",
       "url": "https://raw.githubusercontent.com/TTDiang2/TT_Calendar_Plugins/main/investing.py",
-      "sha256": "e1911db45505783ebc7cc90be844f32402f04f09fbccb276a482e9228d7796fc",
-      "size": 35372,
+      "sha256": "26476e816ba397e1486b754aa028f84626aae38771be0318754b79d84e002c08",
+      "size": 36253,
       "protocol_version": 2,
       "group": "英为财情-投资日历",
       "needs_internet": true,

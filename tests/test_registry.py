@@ -51,6 +51,7 @@ def test_every_declared_plugin_is_listed():
     reg = _registry()
     listed = {p["file"] for p in reg["plugins"]}
     declared = {p.name for p in gen.plugin_files()}
+    declared |= {pkg.name + ".zip" for pkg in gen.plugin_packages()}
     assert declared == listed, (
         f"索引与仓库里的插件文件不一致："
         f"仅文件有={declared - listed}，仅索引有={listed - declared}"
@@ -108,3 +109,12 @@ def test_registry_protocol_version_tracks_app():
     assert reg["protocol_version"] == Source.PROTOCOL_VERSION
     for p in reg["plugins"]:
         assert p["protocol_version"] >= 1, p["source_id"]
+
+
+def test_bundle_artifacts_are_current():
+    """插件包 zip 必须与源目录一致（生成物同样不能漂移）。"""
+    _plugins, artifacts = gen.build_plugins(gen.DEFAULT_SLUG, gen.DEFAULT_BRANCH)
+    for name, blob in artifacts.items():
+        path = ROOT / name
+        assert path.exists(), f"{name} 缺失，请运行 python tools/gen_registry.py"
+        assert path.read_bytes() == blob, f"{name} 与插件包源目录不一致，请重新生成"

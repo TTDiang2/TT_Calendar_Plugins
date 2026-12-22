@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "source_id": "holidays",
+  "display_name": "全球交易所休市日历",
+  "version": "1.0.0",
+  "description": "全球主要交易所休市日历（含中国内地调休上班日）",
+  "entry": "holidays.py",
+  "protocol_version": 2
+}

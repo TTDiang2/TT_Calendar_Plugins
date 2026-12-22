@@ -14,6 +14,7 @@ Community plugins for [TT Calendar](https://github.com/TTDiang2/TT_Calendar) (v2
 |---|---|---|---|
 | [`investing.py`](investing.py) | [investing.com](https://www.investing.com) Economic Calendar | 16 country layers of macro indicators: time · currency · importance · actual/forecast/previous · vs expectation badges. Organised by country. | ✅ Cloudflare cookie required (see below) |
 | [`jisilu.py`](jisilu.py) | Jisilu Investment Calendar | 15 event types — IPOs, convertible bonds, dividends, REITs, stock index futures/options, etc. Organised by event type. | ❌ None needed |
+| [`holidays.zip`](holidays.zip) | Global Exchange Holidays | 19 overseas markets + Mainland China closures / make-up workdays, 21 layers (v3.1+ plugin bundle) | ❌ None needed |
 
 ## ⚙️ Installation
 
@@ -59,6 +60,14 @@ investing.com is behind Cloudflare protection; plain requests get blocked. On fi
    ```
 
 4. Go back to the app and click "Update Now" — when the cookie expires (~half a day to a day), just re-export it
+
+## 🧩 Plugin Bundles (v3.1+)
+
+Plugins that ship data files (like `holidays`) are published as bundles: the `holidays/`
+directory at repo root holds the source (`plugin.json` + entry `.py` + data files), and
+`tools/gen_registry.py` packs it into a deterministic `holidays.zip` whose registry entry
+has `"format": "bundle"`. Clients before v3.1 only know single `.py` files and skip bundle
+entries cleanly.
 
 ## 📋 Plugin Registry
 
