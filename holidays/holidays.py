@@ -183,7 +183,7 @@ class HolidaysSource(Source):
         """
         holidays: dict[str, str] = dict(CN_HOLIDAYS)
         workdays: dict[str, str] = dict(CN_WORKDAYS)
-        years = sorted({y for y in (start.year, end.year)})
+        years = list(range(start.year, end.year + 1))
         warnings: list[str] = []
 
         # 串行请求（数据源无并发压力需求，镜像轮换天然串行）
@@ -191,7 +191,10 @@ class HolidaysSource(Source):
             data = await self._fetch_holiday_cn(y)
             if data is None:
                 in_snapshot = any(k.startswith(f"{y}-") for k in CN_HOLIDAYS)
-                if not in_snapshot and y >= datetime.now().year:
+                # 只对「今年/明年」缺数据告警；更远的年份（如 400 天窗口跨进的次年之后）
+                # 公告本来就还没发布，404 属正常，不该把整次刷新标成 error。
+                near = datetime.now().year <= y <= datetime.now().year + 1
+                if not in_snapshot and near:
                     warnings.append(f"{y} 年内地数据源不可用且快照未覆盖")
                 continue
             for k in [k for k in holidays if k.startswith(f"{y}-")]:

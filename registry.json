@@ -7,8 +7,8 @@
       "display_name": "全球交易所休市日历",
       "file": "holidays.zip",
       "url": "https://raw.githubusercontent.com/TTDiang2/TT_Calendar_Plugins/main/holidays.zip",
-      "sha256": "bd3293ae9e0e9047fcee80ae671048bb30b474879a832ebc84d11d5aded3e566",
-      "size": 38966,
+      "sha256": "2aa332c81ca1abe72d7d03535a7349692de9ec222409077b691b4fd62b0b686d",
+      "size": 39541,
       "protocol_version": 2,
       "group": "休市日历",
       "needs_internet": true,
@@ -145,7 +145,7 @@
         }
       ],
       "format": "bundle",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "全球主要交易所休市日历（含中国内地调休上班日）"
     },
     {
